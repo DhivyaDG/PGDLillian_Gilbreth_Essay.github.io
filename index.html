@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lillian Moller Gilbreth (1878–1972): Human-Centered Design Leadership</title>
+  <meta name="description" content="An essay and portfolio-ready webpage exploring Lillian Moller Gilbreth’s human-centered design leadership, with personal reflections, case stories, and actionable lessons." />
+  <style>
+    :root{
+    --bg:#E0B068;        /* salmon  E0B068*/
+
+    --panel:#fff;        /* white for panels */
+    --muted:#333;        /* muted gray for less emphasis */
+    --text:#000;         /* black text */
+    --accent:#a78bfa;    /* violet-400 */
+    --accent-2:#22d3ee;  /* cyan-400 */
+    --card:#fff;         /* white card background */
+    --border:#000;       /* black border */
+    --shadow:0 6px 18px rgba(0,0,0,.25);
+    --radius:18px;
+    --leading:1.7;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body {
+      margin:0;
+      line-height:var(--leading);
+      color:var(--text);
+      background: var(--bg);
+      font:16px/var(--leading) system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      border: 8px solid var(--border);   /* added border */
+    }
+    .reference-links a {
+      color: black;          /* Default color */
+      text-decoration: none; /* No underline by default */
+    }
+
+    .reference-links a:hover {
+      color: #333;           /* Slightly darker on hover */
+      text-decoration: underline; /* Underline only on hover */
+    }
+.image-container {
+  position: relative;
+  display: inline-block;
+  text-align: center; /* center text below */
+}
+
+.image-container img {
+  display: block;
+}
+
+.image-container .hover-text {
+  display: none;       /* hidden by default */
+  margin-top: 8px;     /* space below image */
+  color: black;  font-weight: bold;  font-size: 16px;}
+
+  .card-container {
+  display: flex;
+  gap: 20px;              /* space between cards */
+  justify-content: center; /* center the row */
+  flex-wrap: wrap;        /* allow wrapping on small screens */
+}
+
+
+.image-container:hover .hover-text {
+  display: inline;     /* show on hover */
+}
+
+    a{color:var(--accent-2); text-decoration:none}
+    a:hover{text-decoration:underline}
+    /* Layout */
+    .wrap{max-width:1200px; margin:0 auto; padding:24px}
+    header.hero{
+      padding:64px 24px 32px;
+      background:linear-gradient(180deg, rgba(167,139,250,.12), rgba(34,211,238,.05) 45%, transparent 85%);
+    }
+
+.title {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 550;
+  letter-spacing: .3px;
+  margin: 0 0 12px;
+  background-color: #A75524; /* background behind text */
+  color: #fff;                       /* text color */
+  display: inline-block;              /* background only covers text */
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+    .subtitle{color:var(--muted); font-size:clamp(16px,2.4vw,20px); max-width:900px}
+
+    .grid{
+      display:grid; gap:22px; grid-template-columns: 1fr; align-items:start;
+    }
+    @media (min-width: 1024px){
+      .grid{grid-template-columns: 280px 1fr}
+    }
+/*table*/
+table {
+    width: 95%;
+    border-collapse: collapse;
+    background: #f8f6e9;
+    border: 1px solid #e7e3cc; /* outer border */
+    font-size: 13px;           /* sets font size for all text inside the table */
+    font-family: Arial, sans-serif;
+}
+
+th, td {
+    padding: 18px 22px;
+    vertical-align: top;
+    border: 1px solid #e7e3cc; /* inside borders */
+}
+/*table END*/
+
+/* thumbnail card*/
+.thumbnail-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 780px;
+  margin: 0 auto 20px;
+}
+
+.thumb-img {
+  width: 80px;        /* reduced width */
+  height: 80px;       /* keep same height */
+  object-fit: cover;  /* keeps image cropped nicely */
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+
+.thumb-content h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #000;
+}
+
+.thumb-content p {
+  margin: 0;
+  font-size: 14px;
+  color: #000;
+}
+/*Thumbnail card - END */
+
+.carousel {
+  position: relative;
+  margin: auto;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+
+  .card {
+  width: 100%;   /* full width of carousel */
+  height: 100%;      /* full height of carousel */
+  flex-shrink: 0;    /* prevent shrinking when in flex container */
+  box-shadow: none;   /* remove any image shadow */
+}
+.card img {
+  width: 100%;       /* fills the card width */
+  height: 100%;      /* fills the card height */
+  object-fit: cover; /* crops if necessary, keeps aspect ratio */
+  display: block;    /* removes extra space below images */
+}
+
+}
+
+.card {
+  min-width: 320px;   /* same as carousel width */
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px;
+  /* text-align: center; */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  z-index: 10;   /* makes arrows appear above cards */
+}
+
+.arrow.left { left: 10px; }
+.arrow.right { right: 10px; }
+
+/*2 columns*/
+.two-column {
+  display: flex;
+  align-items: flex-start; /* aligns top of image and text */
+  gap: 20px; /* space between columns */
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.image-col img {
+  width: 150px; /* short/small image */
+  height: auto;
+  border-radius: 8px;
+}
+
+.text-col {
+  flex: 1; /* text takes remaining space */
+}
+
+.text-col h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.text-col p {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Corner Card*/
+.card-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.corner-wrapper {
+  position: relative;
+  flex: 1 1 300px;
+  max-width: 400px;
+}
+
+.outside-heading {
+  position: absolute;
+  top: -18px;   /* moves heading above card */
+  left: 10px;
+  background: #E0B068;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #000;
+  margin: 0;
+}
+
+.corner-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  margin-top: 20px; /* gives space for the floating heading */
+}
+
+.corner-content {
+  font-size: 16px;
+  color: #333;
+  line-height: 1.5;
+}
+/*corner Card END */
+
+/* 2 columns end */
+  .main-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+   .sub-card {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: transform 0.2s;
+  }
+  .sub-card:hover {  transform: translateX(5px); /* small shift on hover */}
+  .sub-card h3 {  margin-top: 0; margin-bottom: 8px; color: #444;}
+  .sub-card p {margin: 0; color: #000;}
+
+    /* Content cards */
+    section{scroll-margin-top:90px}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow)}
+    .card h2{margin:0 0 10px; font-size:28px}
+    .card h3{margin:10px 0 6px; font-size:20px}
+    .lead{font-size:19px; color:#000}
+    .muted{color:var(--muted)}
+    .kicker{font-size:12px; letter-spacing:.8px; color:#a5b4fc; text-transform:uppercase}
+
+/* Sidebar TOC */
+.toc {
+  position: sticky;
+  top: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+
+  max-height: calc(100vh - 40px); /* leaves some space at top and bottom */
+  overflow-y: auto;               /* vertical scroll if content exceeds max-height */
+}
+
+/* Optional: scrollbar styling for Webkit browsers */
+.toc::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toc::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.toc::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.toc::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.toc h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  letter-spacing: .6px;
+  color: #000;
+  text-transform: uppercase;
+}
+
+.toc a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--muted);
+}
+
+.toc a.active {
+  background: rgba(167, 139, 250, .15);
+  color: #000;
+}
+
+.toc a:hover {
+  background: rgba(34, 211, 238, .12);
+  color: #000;
+}
+
+
+    /* Lists */
+    ul{margin:10px 0 0 18px}
+    li{margin:6px 0}
+
+    /* Callout */
+    .callout{border-left:4px solid var(--accent); background:linear-gradient(90deg, rgba(167,139,250,.08), transparent); padding:14px 16px; border-radius:12px}
+
+    footer{padding:40px 24px; color:var(--muted); text-align:center}
+    .top{display:inline-block; margin-top:8px; padding:8px 12px; border:1px solid var(--border); border-radius:12px; color: black; /* sets font color to black */}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1 class="title">Designing with Empathy and Efficiency</h1>
+    <h2 class="subtitle">What Lillian Moller Gilbreth Talks About Leadership</h2>
+  </div>
+</header>
+
+  <main class="wrap grid">
+    <!-- Sidebar TOC -->
+    <nav class="toc" id="toc">
+      <h3>In this essay</h3>
+      <a href="#intro">Introduction</a>
+      <a href="#roles">Background</a>
+        <ul>
+          <li><a href="#roles">A Life Worn in Many Hats</a></li>
+          <li><a href="#kcm">Lillian’s Career in Color</a></li>
+        </ul>
+      <a href="#designing">Designing for People, Work, and Life</a>
+        <ul>
+          <li><a href="#designing">Happiness Minutes</a></li>
+          <li><a href="#macys">Macy’s Makeover</a></li>
+          <li><a href="#jj">Breaking Taboos</a></li>
+        </ul>
+      <a href="#inspiring">Leadership & Inspiration</a>
+        <ul>
+          <li><a href="#inspiring">Inspiring Designers</a></li>
+          <li><a href="#insights">Insights from Gilbreth’s Leadership</a></li>
+        </ul>
+      <a href="#experience">Personal Reflection</a>
+        <ul>
+          <li><a href="#experience">My Current Experiences &amp; Aspirations</a></li>
+          <li><a href="#approach">My Gilbreth‑Inspired Approach</a></li>
+        </ul>  
+      <a href="#conclusion">Wrap-Up</a>
+        <ul>
+          <li> <a href="#conclusion">Conclusion</a></li>
+          <li> <a href="#gallery">Gallery</a></li>
+          <li> <a href="#references">References</a></li>
+        </ul>       
+    </nav>
+
+    <!-- Content -->
+    <div>
+      <section id="intro" class="card">
+        <!--div class="kicker">Essay</div> -->
+        <h2>Introduction</h2>
+        <hr style="border: none; width: 20%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">
+        <p class="lead">While flipping through <em>Designing Products People Love</em> by Scott Hurff, I discovered Lillian Gilbreth’s work and was captivated. Imagine stepping into a field where few women were rarely welcome, yet becoming one of its most influential pioneers—that was Lillian Gilbreth’s journey.</p>
+        <img src="images/lill-intro-pic.jpg" alt="" width="900" height="200"/>
+        <p>After studying her accomplishments, it is astonishing that all this was the work of one woman. Discovering that she was not only an expert in workplace efficiency but also an inventor, psychologist, author, instructor, and mother of eleven children was incredible. Intelligent, meticulous, and inventive, she was also deeply empathetic, consistently striving to enhance the lives of others both at work and at home. She was a pioneering engineer at a time when opportunities for women were scarce, and her innovations continue to influence design today.  This combination of technical expertise and human-centered vision is exactly what I aspire to embody in my leadership journey.</p>
+        <p>Lillian and her husband Frank Gilbreth pioneered motion studies, filming workers and analyzing movements to eliminate waste. Together, they broke tasks into “therbligs,” identifying small units of motion that could be optimized. Their guiding principle was simple: people work better when jobs are designed around them, not just for speed. This idea of putting people at the center of design challenges me to always consider the user experience deeply in my projects.</p>
+        <p>After Frank’s death, Lillian did more than continue his work—she leveled up. She redesigned kitchens, workplaces, and even sensitive product categories with empathy and innovation. In one notable experiment, she reduced kitchen steps from 281 to 45, proving that design could transform daily life. While Lillian and Frank initially aimed for the 'one best way' to complete tasks, Lillian realized that true efficiency respects individual differences, creating flexible, human-centered workflows that showcase her visionary leadership.  This insight encourages me to embrace flexibility and personalization in leadership decisions, recognizing that one size does not fit all.</p>
+        <p>Let’s explore the key roles Lillian Gilbreth played throughout her life, her career better understood through the Kaleidoscope Career model framework, along with few real stories that showcase her human-centered approach to problem-solving.</p>
+      </section>
+
+      <section id="roles" class="card">
+        <h2>A Life Worn in Many Hats</h2>
+        <hr style="border: none; width: 20%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">
+        <p>"Each <strong>hat</strong> represents the many roles Lillian Gilbreth balanced—mother, engineer, psychologist, teacher, inventor, and entrepreneur"</p>
+       <!--  <img src="images/lill-roles1.jpg" alt="" width="900" height="500"/> */
+        <img src="images/lill-roles2.jpg" alt="" width="900" height="500"/> -->
+    
+  <div class="carousel">
+  <button class="arrow left" onclick="moveSlide(-1)">&#10094;</button>
+  
+  <div class="carousel-track">
+    <div class="card">
+      <img src="images/lill-roles1.jpg" alt="Card 1">
+    </div>
+    <div class="card">
+      <img src="images/lill-roles2.jpg" alt="Card 2">
+    </div>
+  </div>
+
+  <button class="arrow right" onclick="moveSlide(1)">&#10095;</button>
+</div>
+</section>
+      
+      <section id="kcm" class="card">
+        <h2>Lillian’s Career in Color</h2>
+        <h4>Through the Kaleidoscope</h4>
+        <hr style="border: none; width: 20%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">
+        <p>Lillian Gilbreth’s career can be understood through the Kaleidoscope Career Model, which explains how people make career choices based on authenticity, balance, and challenge. Like a kaleidoscope creating new patterns when rotated, individuals adjust their work and life roles to fit their values and circumstances. Authenticity is staying true to values, balance is managing work and family, and challenge is seeking meaningful growth. Lillian embodied all three—shaping psychology, carrying forward Frank’s work, and pioneering human-centered innovations while turning obstacles into opportunities.</p>
+          <img src="images/lilli-auth.jpg">
+      </section>
+
+<div id="designing" class="card">
+  <h2>Designing for People, Work, and Life</h2>
+  <hr style="border: none; width: 40%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">
+  <p>Having explored the many roles Lillian Gilbreth played and how her career shone in color, we can now step into her world of innovative thinking and human-centered problem-solving. Her legacy comes alive in stories of reimagined kitchens, transformed workplaces, and thoughtful design leadership that continue to inspire today.</p>
+
+  <div id="kitchen" class="sub-card">
+    <h2>Happiness Minutes</h2>
+    <h3><i>The Science of Efficient Kitchens</i></h3>
+    <hr style="border: none; width: 35%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">
+<br>        <p>In the early 1920s, Lillian worked alongside Frank on motion-study projects. After his death, many contracts were canceled, and despite her 20 years of experience, factories refused to hire a woman in industrial engineering. Recognizing the need to establish her independent credibility, she turned to kitchens —an area society expected women to know—proving efficiency-driven improvements could earn respect.</p>
+        <p>Lillian realized that her key selling point would be her focus on minimizing fatigue and applying psychology to workplace design. This approach set her apart from others who emphasized speed or cost-cutting alone.</p>
+        <br>
+        <div class="card" style="flex:1; min-width:250px; padding:16px; border:1px solid #ccc; border-radius:8px;">
+          <p><strong>As an engineer and psychologist, Lillian had two aims:</strong> to show homemakers how to minimize the time and effort spent on routine tasks, and to design kitchens that were so efficient and appealing that they encouraged spending more time on the truly enjoyable aspects of cooking and homemaking.</p>
+        </div>
+        <br>
+        
+        <p>Kitchens became her laboratory. She asked: why must women stoop, kneel, or work inefficiently? She imagined an <strong>“efficiency kitchen”</strong> where baking, cooking, and washing flowed smoothly. From these blueprints, she earned her first independent contract—a milestone in her career. The company promoted her story in newspapers, amazed that a woman engineer with eleven children could envision such efficiency. Then came an unexpected challenge: a newsreel company wanted to film her model kitchen at her home. Her real kitchen was cluttered and completely unlike her blueprints. </p>
+        <section class="two-column">
+          <div class="image-col">
+            <img src="images/lill-film_Crew.jpg" alt="Description" style="width:150px; height:150px; display: block; margin: 0 auto;">
+          </div>
+          <div class="text-col">
+            <p>Although the film crew focused on “human interest”—a mother, children, and cooking—Lillian treated the publicity not as spectacle but as a live prototype. She sketched layouts, hired workers to reposition sinks and stoves, and rearranged cabinets, tables, and refrigerators so every tool was within easy reach. She tested her design by baking an apple cake (the only recipe she knew better and her husband’s favorite), ensuring workflow was smooth and unnecessary steps minimized—a live demonstration of human-centered design.</p>
+          </div>
+        </section>
+                <section class="two-column">
+          <div class="image-col">
+            <img src="images/lill-kitchen1.jpg" alt="Description" style="width:150px; height:165px; display: block; margin: 0 auto;">
+          </div>
+          <div class="text-col">
+            <p>Lillian observed 4,000 women to design the “Kitchen Practical” with the Brooklyn Borough Gas Company— an <br>L-shaped kitchen with three zones and a circular workflow. Testing, such as preparing strawberry shortcake, cut steps from 281 to 45, showing how her human-centered design improved efficiency, reduced fatigue, and established the still-standard work triangle.</p>
+          </div>
+          <div class="image-col">
+            <img src="images/lill-kitchen2.jpg" alt="Description" style="width:150px; height:165px; display: block; margin: 0 auto;">
+          </div>
+        </section>
+        <section class="two-column">
+          <div class="image-col">
+            <img src="images/lill-happy.jpg" alt="Description" style="width:120px; height:110px; display: block; margin: 0 auto;">
+          </div>
+          <div class="text-col">
+            <p>Her innovations—ranging from optimized stoves to strategically placed light switches—focused on comfort, safety, and reducing strain, each adding to what she called <strong>“Happiness Minutes"</strong>. Efficiency and good Design shouldn’t just save time, 
+          but create moments of joy, leisure, or meaningful engagement in people’s lives</p>
+          </div>
+        </section>
+          <br>
+        <div class="callout"><strong>Gilbreth’s kitchen redesign</strong> showed how observation, empathy, and prototyping transform everyday spaces. She studied daily routines, measured ergonomics, and tested layouts through live experiments involving thousands of women to solve real needs. Her curiosity and clear communication made efficiency tangible and set the stage for future innovations. Tim Brown emphasizes human-centered design—starting with users, testing ideas, and improving work—principles Gilbreth applied long before they were standard.</div>
+      </div>
+  <div id="macys" class="sub-card">
+        <h2>Macy’s Makeover</h2>
+        <h3><i>Redesigning Workflows with Efficiency and Care</i></h3>
+           <hr style="border: none; width: 40%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">
+<br>  
+        <section class="two-column">
+          <div class="image-col">
+            <img src="images/lill-macys.png" style="width:250px; height:210px;"" alt="Description">
+          </div>
+          <div class="text-col">
+            <p>In 1925, Macy’s invited Lillian to see if motion studies could boost sales and employee efficiency. While the store seemed organized, back-room workers struggled, and cashiers took months to become proficient. Unlike executives who blamed staff, Lillian approached the problem differently. She spent the whole summer as a salesgirl, experiencing fatigue and challenges firsthand—an early example of empathic research in today’s UX world.</p>
+          </div>
+        </section>
+                <section class="two-column">
+          <div class="image-col">
+            <img src="images/lill-tube.png" style="width:250px; height:210px; alt="Description">
+          </div>
+          <div class="text-col">
+            <p><b>Challenges:</b> Back-room workers, like cashiers, clerks, and packers, received minimal training compared to sales staff. New hires often learned through trial and error, causing cashiers to take three to four months to reach efficiency. In the 1920s, most stores did not use cash registers. Instead, they relied on a tube system with compressed air chute to send payments in containers to a central cash room upstairs. The tube room alone had 800 pneumatic lines, and employees processed hundreds of transactions daily amid deafening noise. </p>
+              
+          </div>
+        </section>
+<p>Manuals emphasized speed and accuracy but overlooked practical guidance, worker fatigue, and morale, while additional challenges included overstaffing, poor lighting, and uncomfortable seating for cashiers.</p>    
+<br> 
+<div class="cards-container" style="display:flex; flex-wrap:wrap; gap:12px;">
+  <div class="card" style="flex:1; min-width:250px; padding:10px; border:1px solid rgba(160,74,30); border-radius:8px; height:140px;">
+    <p><strong>Motion Studies: </strong>Filmed cashiers, analyzed movements into "therbligs", identified wasted effort, and reduced resistance through transparency.</p>
+  </div>
+  <div class="card" style="flex:1; min-width:250px; padding:10px; border:1px solid rgba(160,74,30); border-radius:8px; height:140px;">
+    <p><strong>Training Innovations</strong>: Created realistic training classrooms with counters, instruction cards, process charts, and micromotion films, reducing training time dramatically.</p>
+  </div>
+  <div class="card" style="flex:1; min-width:250px; padding:10px; border:1px solid rgba(160,74,30); border-radius:8px; height:120px;">
+    <p><strong>Employee Engagement: </strong>Introduced incentives, contests, recognition programs, and suggestion boxes to foster morale and involvement.</p>
+  </div>
+  <div class="card" style="flex:1; min-width:250px; padding:10px; border:1px solid rgba(160,74,30); border-radius:8px; height:120px;">
+    <p> <strong>Workplace Optimization: </strong>Improved layouts, lighting, noise insulation, redesigned tube system, and enhanced ergonomics for employees.</p>
+  </div>
+  <div class="card" style="flex:1; min-width:250px; padding:10px; border:1px solid rgba(160,74,30); border-radius:8px; height:130px;">
+    <p> <strong>Psychological Profiling: </strong>Matched employees to suitable roles, reduced turnover, standardized skills, and retrained managers with leadership tools.</p>
+  </div>
+  <div class="card" style="flex:1; min-width:250px; padding:10px; border:1px solid rgba(160,74,30); border-radius:8px; height:130px;">
+    <p><strong>Multi-level Communication: </strong>Translated complex data into accessible narratives for different audiences, improving overall operations.</p>
+  </div>
+</div>
+<br>
+<div class="callout"><strong>Lillian involved management, employees, and customers,</strong> transforming training and workplace culture rather than merely tweaking processes. This holistic stakeholder engagement shows me that real leadership requires dialogue and collaboration with all involved parties rather than top-down mandates. Inspired by Gilbreth’s diplomacy, I plan to cultivate inclusive communication channels to obtain buy-in and insights from diverse stakeholders in my future roles.</div>        
+
+  </div>
+  <div id="jj" class="sub-card">
+        <h2>Breaking Taboos</h2>
+            <h3><i>Designing Modess for Real Women</i></h3>
+    <hr style="border: none; width: 35%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">
+<br>
+        <p>Following her successes in kitchens and retail, Lillian applied human-centered principles to product design and women’s health. In the 1920s, the sanitary napkin industry and market research were both in their infancy. Johnson & Johnson had developed a new product, Modess, to compete with Kotex and asked Lillian to conduct a market research study. Combining her expertise as a psychologist, engineer, and mother, she sought to understand women’s real needs rather than rely on assumptions.</p> <br>
+        <p>Lillian tried to find out what women really wanted, but sanitary protection was an embarrassing subject, and very few women were willing to talk about it.</p><br>
+        <div class="card-row">
+          <div class="corner-wrapper">
+            <h3 class="outside-heading">Research Approach</h3>
+            <div class="corner-card">
+              <div class="corner-content">
+                <ul style="padding-left: 20px; margin: 0;">
+                    <li>Focused on college students, assuming they were trendsetters and more open to discussion</li>
+                    <li>Engaged health and hygiene experts and organizations involved with women workers.</li>
+                    <li>Enlisted young assistants to approach the sensitive topic delicately and gain broad access.</li>
+                    <li>Distributed one-page postal questionnaires to colleges, schools, and workplaces, achieving a 34% return rate.</li>
+                    <li>Conducted interviews and collected over 40 written responses, forming a robust research foundation.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="corner-wrapper">
+            <h3 class="outside-heading">Findings</h3>
+            <div class="corner-card">
+              <div class="corner-content">
+                <ul style="padding-left: 20px; margin: 0;">
+                    <li>Final report (January 1927) combined questionnaires, interviews, and correspondence to gather broad insights while respecting social taboos, and included data, women’s perspectives, practical recommendations, product critiques, expert letters, workflow guidance, and a literature review.</li>
+                   <li>Identified five essential characteristics for sanitary napkins: comfort, protection, discretion, disposability, and availability.</li>
+                    <li>Reviewed 57 existing brands; most were unsatisfactory, yet 65% of women were open to trying something new.</li>                   
+                  </ul>
+              </div>
+            </div>
+          </div>
+        </div>        
+        <p></p>
+        <br><p>Lillian <b>recommended</b> keeping the product's name as “Modess”, appointing women to staff, and insisting on real-user testing rather than relying on labs. Johnson & Johnson adopted her ideas, highlighting her contribution: ‘Women designed Modess. Johnson & Johnson made it.’  Although her only market research project, it exemplified her human-centered approach—blending observation, research, and socially sensitive solutions. This reinforced her lifelong commitment to understanding users deeply and showed how her principles could shape both workplace systems and consumer products.</p>
+        <br><div class="callout"><strong>Lillian demonstrated courage, foresight, and adaptability</strong>  applying human-centered design in a socially taboo domain. With evidence-based analysis, balancing multiple perspectives, respecting user privacy, aligning with expert knowledge, and addressing executive concerns. She emphasized collaboration and inclusivity, incorporating input from users and experts to create well-rounded solutions centered on human needs.</div>
+
+  </div>
+
+  <div id="inspiring" class="sub-card">
+        <h2>Inspiring Designers</h2>
+<hr style="border: none; width: 25%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">        
+        <p>Dreyfuss credited Lillian’s focus on careful observation and empathy as the foundation of his own design philosophy, showing how understanding real human behavior can turn ordinary objects into tools that truly improve lives.</p>
+        <br><img src="images/Lill-Dreyfuss.png" alt="" width="890" height="200"/>        
+</div>
+
+    <section id="insights" class="card">
+        <h2>Insights from Gilbreth’s Leadership Style</h2>
+        <hr style="border: none; width: 40%; height: 2px; background-color: rgba(160,74,30); margin-left: 0;">
+        <p>Don Norman points out that real-world problems don't arrive neatly packaged—they must be uncovered by looking beyond the surface. Decades earlier, Lillian Gilbreth did the same by studying people in their everyday environments, like cooks in kitchens or employees at Macy’s, to find hidden inefficiencies. Both show that good design focuses on solving the right problems while considering human needs and abilities.</p>
+        <p>Lillian Gilbreth’s career shows that great leadership and design come from empathy, careful observation, and human-centered thinking. Whether in kitchens, at Macy’s, or with Johnson & Johnson, she focused on making work efficient while respecting people. Her curiosity, methodical approach, and attention to stakeholders make her a lasting example for design leaders, showing that understanding and meeting human needs is key to good design.</p>
+        Several key lessons emerge from Gilbreth’s work, reflecting both practical leadership and human-centered design:
+        </p>
+        <table>
+        <tr>
+            <td>
+                 Whether observing cooks or interviewing women about sanitary napkins, she began by listening carefully to users’ experiences. Leadership, she showed, is grounded in understanding real human needs.
+                 <br>By turning kitchens and cashier counters into laboratories, she showed that leadership requires vision.
+            </td>
+            <td>
+                In sanitary product research, she prioritized women testers and real user feedback over clinical or male perspectives, showing that including marginalized voices strengthens design processes.
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Her analysis of kitchen workflows revealed that homemakers spent unnecessary time and energy reaching for tools and ingredients. By reorganizing storage, adjusting counter heights, and optimizing movement paths, she reduced fatigue and made daily chores more enjoyable. This shows how observing real-world behavior can be translated into practical, human-centered solutions.
+            </td>
+            <td>
+                Her apple cake and strawberry shortcake demonstrations illustrate how physical prototypes communicate ideas more effectively than abstract arguments. This approach can be applied today using wireframes, simulations, or live demos to advocate design decisions.
+            </td>
+        </tr>
+        <tr>
+            <td>
+                When Lillian Gilbreth conducted market research for Johnson & Johnson’s sanitary napkins, she was effectively working as a <b>Design Researcher</b>. Rather than relying on assumptions, she spoke directly with women, observed their needs in context, and designed products that fit their real lives. This mirrors modern design research—understanding users’ motives and challenges to create solutions based on actual use, not guesswork.
+            </td>
+            <td>
+                Many industrial leaders focused narrowly on productivity, but Gilbreth proved that efficiency is hollow without morale, comfort, and psychological satisfaction.
+                <br>By combining motion study and psychology, she demonstrated that leadership involves both efficiency and human well-being. Effective solutions consider not only task flows but also users’ emotions, morale, and fatigue.
+
+            </td>
+        </tr>
+        <tr>
+            <td>
+                She reframed findings—data for executives, coaching for managers, hands-on demos for employees—demonstrating that leaders act as translators between different perspectives
+                Her work on sanitary products demonstrates that true leadership sometimes requires addressing uncomfortable topics to meet real human needs.
+            </td>
+            <td>
+              She advanced her ideas by listening, adapting, and presenting solutions that addressed others’ concerns—showing that careful diplomacy can turn resistance into support.
+            </td>
+        </tr>
+    </table>
+    <br><div class="callout">By following these strategies, I can grow as a human-centered leader—someone who observes, listens, experiments, communicates thoughtfully, and always keeps people at the heart of design and decision-making.</div>
+              </div>
+      </section>
+
+
+      <section id="experience" class="card">
+        <h2>My Current Experiences &amp; Personal Aspirations</h2>
+        <p>In my data analysis project on two employee exit surveys (Department of Education, Training and Employment (DETE) and the Technical and Further Education (TAFE) institute in Queensland), I aimed to uncover drivers of resignation and provide actionable insights for retention. The findings showed that dissatisfaction with wellness programs, morale, stress support, and work–life balance—especially among veterans, women, and teachers—was a major factor. Using Herzberg’s Two-Factor Theory, I noted that organizations must first address hygiene factors to reduce dissatisfaction before introducing motivators to boost engagement and retention.</p>
+        <p>Reflecting on this now, I see how Lillian Gilbreth anticipated these insights decades earlier in her work at Macy’s. She recognized the importance of employee morale, training, and well-being, tailoring her communication to executives, managers, and frontline staff alike. Her leadership demonstrated that productivity cannot be separated from human satisfaction—a principle that resonates deeply with my findings in the project. Building on this, I aim to adopt Gilbreth’s approach of tailoring communication for executives, managers, and staff to ensure that insights lead to meaningful action across all levels of an organization.</p>
+        <p>Looking back, I see several ways I could deepen the analysis in the future:</p>
+       <ul>
+          <li>Analyze employee exit surveys to identify patterns and drivers of resignations.</li>
+          <li>Examine key factors like wellness, morale, stress support, and work–life balance.</li>
+          <li>Incorporate qualitative feedback from open-text responses or interviews to understand motivations.</li>
+          <li>Translate findings into actionable recommendations, such as wellness programs, mentorship initiatives, or flexible work options.</li>
+          <li>Tailor insights to each audience—managers, HR leaders, and staff—for effective implementation.</li>
+          <li>Focus on balancing data-driven analysis with empathy to improve workplace satisfaction and retention.</li>
+        </ul>
+        <p>Similarly, in my EMBA dissertation on cyber threats to autonomous vehicles, I combined technical analysis with practical problem-solving. To secure quality data, I surveyed car showrooms, taxi companies, AV communities, and automakers, using pilot testing and incentives like charity donations for complex questionnaire. Reviewing 100+ academic articles and applying mixed-method frameworks led to a published study, now cited 29 times. This work taught me persistence, patience, and the importance of stakeholder understanding.</p>
+        <p>If I repeated the project today, I would strengthen it through Gilbreth’s human-centered lens: 
+        <ul>
+          <li>Observe AV engineers, fleet operators, and drivers to understand real-world cybersecurity practices.</li>
+          <li>Interview diverse stakeholders—automakers, policymakers, and AV communities—for broader insights.</li>
+          <li>Create dashboards and simulations to visualize risks, such as model vulnerabilities or hacked sensor scenarios.</li>
+          <li>Translate findings into clear actions for engineers, policymakers, and designers.</li>
+          <li>Balance safety with usability, ensuring security without overcomplicating operations.</li>
+          <li>Deliver prioritized, actionable recommendations for practical implementation.</li>
+        </ul>
+      </section>
+
+      <section id="approach" class="card">
+        <h2>My Gilbreth‑Inspired Approach</h2>
+        <p>Reflecting on Gilbreth’s work, I see several ways I can bring her human-centered approach into my own leadership and design practice:</p>
+        <img src="images/lill-approach1.png" alt="Book Image"/>
+      </section>
+
+      <section id="conclusion" class="card">
+        <h2>Conclusion</h2>
+        <p>Lillian Gilbreth’s career illustrates how design leadership can transform not only workplaces but also daily life. Her leadership qualities—curiosity, empathy, innovation, diplomacy, and courage—remain timeless models for aspiring leaders.</p>
+        <p>For me, the lessons are clear: start with empathy, persuade through prototypes, manage resistance with tact, frame efficiency as well-being, and elevate overlooked voices. By adopting these practices, I can grow into a design leader who, like Gilbreth, balances innovation with humanity.</p>
+        <p>Ultimately, Gilbreth’s legacy reminds us that leadership is not about authority or technical mastery alone. It is about observation, understanding, and the courage to design systems that make life better for people. Her story inspires me to pursue leadership not as power, but as responsibility to create humane, inclusive, and efficient designs that honor the complexity of human life.</p>
+      </section>
+
+      <section id="gallery" class="card">
+        <h2>Gallery</h2>
+        <img src="images/lill-inventions.jpg" alt="Book Image" width="850" height="200"/>
+      </section>      
+
+      <section id="references" class="card">
+        <h2>References</h2>
+        
+          <div class="image-container">
+            <p>
+            <img src="images/Lil-references-books.png" alt="Book Image" width="850" height="200"/>
+            <span class="hover-text">Books</span>
+            </p>
+          </div>
+
+         
+        <div class="reference-links">
+        <p>
+          <a href="https://www.architectural-review.com/essays/reputations/lillian-moller-gilbreth-1878-1972">https://www.architectural-review.com/essays/reputations/lillian-moller-gilbreth-1878-1972</a>
+          <br>
+          <a href="https://www.business.com/articles/management-theory-of-frank-and-lillian-gilbreth/">
+            https://www.business.com/articles/management-theory-of-frank-and-lillian-gilbreth/
+          </a>
+          <br>
+          <a href="https://www.autodesk.com/design-make/articles/lillian-gilbreth">
+            https://www.autodesk.com/design-make/articles/lillian-gilbreth
+          </a>
+          <br>
+          <a href="https://archive.blogs.harvard.edu/preserving/2018/09/05/lillian-moller-gilbreth-the-mother-of-modern-management/">
+            https://archive.blogs.harvard.edu/preserving/2018/09/05/lillian-moller-gilbreth-the-mother-of-modern-management/
+          </a>
+          <br>
+          <a href="https://helloclue.com/articles/culture/a-short-history-of-modern-menstrual-products">
+            https://helloclue.com/articles/culture/a-short-history-of-modern-menstrual-products
+          </a>
+          <br>
+          <a href="https://jamarattigan.com/2014/09/02/review-and-author-chat-monica-kulling-on-spic-and-span-lillian-gilbreths-wonder-kitchen/">
+            https://jamarattigan.com/2014/09/02/review-and-author-chat-monica-kulling-on-spic-and-span-lillian-gilbreths-wonder-kitchen/
+          </a>
+          <br>
+          <a href="https://www.roxanamurariu.com/lillian-gilbreth-when-emancipation-starts-in-the-kitchen/">
+            https://www.roxanamurariu.com/lillian-gilbreth-when-emancipation-starts-in-the-kitchen/
+          </a>
+          <br>
+          <a href="https://www.scribd.com/document/585778217/Lillian-Moller-Gilbreth">
+            https://www.scribd.com/document/585778217/Lillian-Moller-Gilbreth
+          </a>
+          <br>
+          <a href="https://www.nae.edu/189406/LILLIAN-MOLLER-GILBRETH-18781972">
+            https://www.nae.edu/189406/LILLIAN-MOLLER-GILBRETH-18781972
+          </a>
+        </p>
+      </div>
+      <p><strong>Courtesy:</strong>
+      <br>Slide_Egg-85425-Old Fashioned PowerPoint Template
+      </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>© <span id="year"></span> • Dhivya</div>
+      <a class="top" href="#intro">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Highlight active TOC link on scroll
+    const links = Array.from(document.querySelectorAll('#toc a'));
+    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+    const onScroll = () => {
+      const y = window.scrollY + 120;
+      let activeIndex = 0;
+      sections.forEach((sec, i) => { if (sec && sec.offsetTop <= y) activeIndex = i; });
+      links.forEach((a, i) => a.classList.toggle('active', i === activeIndex));
+    };
+    document.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    
+let index = 0;
+
+function moveSlide(step) {
+  const track = document.querySelector(".carousel-track");
+  const cards = document.querySelectorAll(".carousel .card");
+  const total = cards.length;
+
+  index = (index + step + total) % total; // loop around
+
+  // use carousel width dynamically
+  const carouselWidth = document.querySelector(".carousel").offsetWidth;
+  track.style.transform = `translateX(${-index * carouselWidth}px)`;
+}
+
+  
+  </script>
+</body>
+</html>
